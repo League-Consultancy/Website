@@ -28,8 +28,8 @@
   --muted-500: #59616D;
 
   /* Borders */
-  --border-dark: rgba(255,255,255,0.06);
-  --border-light: rgba(0,0,0,0.08);
+  --border-dark: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(0, 0, 0, 0.08);
   --border-accent: rgba(98, 184, 255, 0.3);
 
   --background: var(--dark-950);
@@ -37,10 +37,11 @@
 }
 
 /* ─── Base ─────────────────────────────────────────── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+
 }
 
 html {
@@ -68,25 +69,48 @@ body {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--dark-900);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--muted-500);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-blue);
 }
 
 /* ─── Font Weight Utilities ──────────────────────────── */
-.font-300 { font-weight: 300; }
-.font-400 { font-weight: 400; }
-.font-500 { font-weight: 500; }
-.font-600 { font-weight: 600; }
-.font-700 { font-weight: 700; }
-.font-800 { font-weight: 800; }
-.font-900 { font-weight: 900; }
+.font-300 {
+  font-weight: 300;
+}
+
+.font-400 {
+  font-weight: 400;
+}
+
+.font-500 {
+  font-weight: 500;
+}
+
+.font-600 {
+  font-weight: 600;
+}
+
+.font-700 {
+  font-weight: 700;
+}
+
+.font-800 {
+  font-weight: 800;
+}
+
+.font-900 {
+  font-weight: 900;
+}
 
 /* ─── Typography Scale ──────────────────────────────── */
 .text-eyebrow {
@@ -167,14 +191,14 @@ body {
 
 /* ─── Technical Grid Background ─────────────────────── */
 .tech-grid-bg {
-  background-image: 
+  background-image:
     linear-gradient(var(--border-dark) 1px, transparent 1px),
     linear-gradient(90deg, var(--border-dark) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
 .tech-grid-bg-light {
-  background-image: 
+  background-image:
     linear-gradient(var(--border-light) 1px, transparent 1px),
     linear-gradient(90deg, var(--border-light) 1px, transparent 1px);
   background-size: 60px 60px;
@@ -366,11 +390,9 @@ body {
 
 /* ─── Hero Gradient ─────────────────────────────────── */
 .hero-gradient {
-  background: radial-gradient(
-    ellipse 80% 60% at 50% 0%,
-    rgba(98, 184, 255, 0.06) 0%,
-    transparent 60%
-  );
+  background: radial-gradient(ellipse 80% 60% at 50% 0%,
+      rgba(98, 184, 255, 0.06) 0%,
+      transparent 60%);
 }
 
 /* ─── Process Line ──────────────────────────────────── */
@@ -400,6 +422,7 @@ body {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -407,28 +430,57 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes orbitRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes orbitRotateReverse {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 @keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.8); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
 }
 
 @keyframes drawLine {
-  from { stroke-dashoffset: 1000; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1000;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .animate-fade-in-up {
@@ -513,14 +565,17 @@ select.form-field option {
   .text-display-xl {
     font-size: clamp(2.5rem, 10vw, 3.5rem);
   }
-  
+
   .text-display-lg {
     font-size: clamp(2rem, 8vw, 2.75rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
