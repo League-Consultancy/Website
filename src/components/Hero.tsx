@@ -35,7 +35,7 @@ export default function Hero() {
     <section
       id="hero"
       aria-label="LEAGUE Consultancy — Product Engineering"
-      className="relative min-h-screen flex flex-col justify-center section-dark tech-grid-bg overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center section-dark overflow-hidden"
     >
       {/* Radial gradient overlay */}
       <div
@@ -46,15 +46,15 @@ export default function Hero() {
       {/* Bottom gradient fade */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#090B10] to-transparent pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#080B11] to-transparent pointer-events-none"
       />
 
-      <div className="container-xl relative z-10 pt-[88px] pb-16">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-88px)]">
+      <div className="container-xl relative z-10 pt-[88px] pb-12 lg:pb-16">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[calc(100vh-88px)] py-6 lg:py-0">
           {/* Left: Content */}
-          <div className="flex flex-col justify-center">
+          <div className="lg:col-span-7 flex flex-col justify-center">
             {/* Eyebrow */}
-            <div ref={eyebrowRef} className="mb-8" style={{ opacity: 0 }}>
+            <div ref={eyebrowRef} className="mb-5 lg:mb-6" style={{ opacity: 0 }}>
               <p className="text-eyebrow">
                 LEAGUE CONSULTANCY&nbsp;&nbsp;·&nbsp;&nbsp;AI&nbsp;&nbsp;·&nbsp;&nbsp;SOFTWARE&nbsp;&nbsp;·&nbsp;&nbsp;ROBOTICS&nbsp;&nbsp;·&nbsp;&nbsp;ENGINEERING
               </p>
@@ -63,20 +63,18 @@ export default function Hero() {
             {/* Headline */}
             <h1
               ref={h1Ref}
-              className="text-display-xl text-white mb-8"
+              className="text-display-xl text-white mb-5 lg:mb-6"
               style={{ opacity: 0 }}
             >
-              HAVE A<br />
-              PROBLEM?<br />
-              <span className="text-[#62B8FF]">LET&apos;S ENGINEER</span>
-              <br />
+              HAVE A PROBLEM?<br />
+              <span className="text-[#38BDF8]">LET&apos;S ENGINEER</span><br />
               THE SOLUTION.
             </h1>
 
             {/* Sub */}
             <p
               ref={subRef}
-              className="text-body-lg mb-10 max-w-[480px]"
+              className="text-body-lg mb-7 lg:mb-8 max-w-[580px]"
               style={{ opacity: 0 }}
             >
               LEAGUE Consultancy turns ideas and complex business challenges into
@@ -87,12 +85,12 @@ export default function Hero() {
             {/* CTAs */}
             <div
               ref={ctaRef}
-              className="flex flex-wrap gap-4 items-center"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center w-full sm:w-auto"
               style={{ opacity: 0 }}
             >
               <Link
                 href="#contact"
-                className="btn-primary"
+                className="btn-primary justify-center text-center w-full sm:w-auto"
                 id="hero-cta-primary"
               >
                 Have a Problem? Let&apos;s Talk.
@@ -100,7 +98,7 @@ export default function Hero() {
               </Link>
               <Link
                 href="#projects"
-                className="btn-secondary"
+                className="btn-secondary justify-center text-center w-full sm:w-auto"
                 id="hero-cta-secondary"
               >
                 Explore Our Work
@@ -108,29 +106,19 @@ export default function Hero() {
             </div>
 
             {/* Bottom badges */}
-            <div className="mt-12 flex flex-wrap gap-2 items-center">
-              {["AI", "Computer Vision", "Robotics", "IoT", "Mechanical Engineering", "Software"].map((tag) => (
-                <span key={tag} className="tag-pill">{tag}</span>
+            <div className="mt-8 lg:mt-10 flex flex-wrap gap-1.5 sm:gap-2 items-center">
+              {["AI", "Computer Vision", "Robotics", "IoT", "3D Printing", "Mechanical Engineering", "Software"].map((tag) => (
+                <span key={tag} className="tag-pill text-[0.7rem] sm:text-xs">{tag}</span>
               ))}
             </div>
           </div>
 
           {/* Right: Visualization */}
-          <div className="relative flex items-center justify-center h-[420px] lg:h-[600px]">
+          <div className="lg:col-span-5 relative flex items-center justify-center h-[260px] sm:h-[360px] lg:h-[580px] xl:h-[620px]">
             <HeroVisualization />
           </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <a
-        href="#solutions"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#59616D] hover:text-[#62B8FF] transition-colors animate-bounce cursor-pointer"
-        aria-label="Scroll to solutions"
-      >
-        <span className="text-[10px] tracking-[0.2em] uppercase">Scroll</span>
-        <ChevronDown size={16} />
-      </a>
     </section>
   );
 }

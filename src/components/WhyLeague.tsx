@@ -66,11 +66,11 @@ export default function WhyLeague() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="section-dark-alt section-spacing relative overflow-hidden scroll-mt-20"
+      className="section-dark section-spacing relative overflow-hidden scroll-mt-20 border-t border-white/[0.06]"
     >
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 w-[500px] h-[400px] rounded-full bg-[#62B8FF]/[0.03] blur-3xl pointer-events-none"
+        className="absolute bottom-0 left-0 w-[500px] h-[400px] rounded-full bg-sky-500/[0.02] blur-3xl pointer-events-none"
       />
 
       <div className="container-xl relative z-10">
@@ -102,12 +102,12 @@ export default function WhyLeague() {
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="p-6 rounded-2xl border border-white/[0.06] bg-[#090B10]"
+              className="p-6 rounded-2xl border border-white/[0.07] bg-[#0E131D]"
             >
-              <p className="text-[#62B8FF] font-800 text-3xl tracking-[-0.02em] mb-1">
+              <p className="text-[#38BDF8] font-800 text-3xl tracking-[-0.02em] mb-1">
                 {stat.value}
               </p>
-              <p className="text-[#9AA2AD] text-xs uppercase tracking-wider font-600">
+              <p className="text-[#94A3B8] text-xs uppercase tracking-wider font-600">
                 {stat.label}
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function WhyLeague() {
             <div
               key={pillar.number}
               ref={(el) => { if (el) pillarsRef.current[i] = el; }}
-              className="p-7 rounded-2xl border border-white/[0.06] bg-[#090B10] hover:border-[#62B8FF]/20 transition-all duration-300 group"
+              className="p-7 rounded-2xl border border-white/[0.07] bg-[#0E131D] hover:border-sky-500/25 transition-all duration-300 group"
               style={{ opacity: 0, transform: "translateY(24px)" }}
             >
               <span className="number-tag">{pillar.number}</span>
@@ -128,7 +128,7 @@ export default function WhyLeague() {
               <h3 className="text-white font-700 text-lg mb-3 tracking-[-0.01em]">
                 {pillar.title}
               </h3>
-              <p className="text-[#9AA2AD] text-sm leading-relaxed">
+              <p className="text-[#94A3B8] text-sm leading-relaxed">
                 {pillar.description}
               </p>
             </div>
@@ -136,12 +136,12 @@ export default function WhyLeague() {
         </div>
 
         {/* Bottom CTA strip */}
-        <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between p-6 sm:p-8 rounded-2xl border border-white/[0.06] bg-[#090B10]">
+        <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between p-6 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#0E131D]">
           <div>
             <p className="text-white font-700 text-base mb-1">
               Small enough to care. Technical enough to build.
             </p>
-            <p className="text-[#9AA2AD] text-sm">
+            <p className="text-[#94A3B8] text-sm">
               Structured to handle the complete product engineering process from first conversation to deployed system.
             </p>
           </div>

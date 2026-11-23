@@ -63,8 +63,17 @@ export const capabilities: Capability[] = [
     icon: "wrench",
   },
   {
-    id: "rag-llm",
+    id: "3d-printing",
     number: "07",
+    title: "3D Printing & Prototyping",
+    description:
+      "Rapid prototyping, functional additive manufacturing, and precision custom part fabrication using industrial FDM, SLA, and SLS technologies.",
+    tags: ["Rapid Prototyping", "Additive Mfg", "Functional Parts", "SLA / FDM"],
+    icon: "printer",
+  },
+  {
+    id: "rag-llm",
+    number: "08",
     title: "RAG & LLM Systems",
     description:
       "Retrieval-augmented generation, natural language interfaces and domain-specific language model systems built on your data.",
@@ -73,7 +82,7 @@ export const capabilities: Capability[] = [
   },
   {
     id: "digital-twins",
-    number: "08",
+    number: "09",
     title: "Digital Twins",
     description:
       "Virtual representations of physical systems that enable simulation, monitoring and predictive maintenance.",
@@ -89,6 +98,7 @@ export const solutionSlugs = [
   { slug: "robotics", title: "Robotics & Automation", capabilityId: "robotics-automation" },
   { slug: "iot", title: "IoT & IIoT", capabilityId: "iot-iiot" },
   { slug: "mechanical-engineering", title: "Mechanical Engineering", capabilityId: "mechanical-engineering" },
+  { slug: "3d-printing", title: "3D Printing & Prototyping", capabilityId: "3d-printing" },
   { slug: "rag", title: "RAG & LLM Systems", capabilityId: "rag-llm" },
   { slug: "digital-twins", title: "Digital Twins", capabilityId: "digital-twins" },
 ];

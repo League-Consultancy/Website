@@ -44,7 +44,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto"
     >
       {/* Backdrop */}
       <div
@@ -54,11 +54,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-3xl my-8 bg-[#11151C] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden z-10 transition-all duration-300 max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-3xl mt-auto sm:my-8 bg-[#0E131D] border-t sm:border border-white/[0.1] rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden z-10 transition-all duration-300 max-h-[92vh] sm:max-h-[90vh] flex flex-col">
+        {/* Mobile drag handle indicator */}
+        <div className="sm:hidden flex justify-center pt-3 pb-1 bg-[#080B11]">
+          <div className="w-12 h-1 rounded-full bg-white/20" aria-hidden="true" />
+        </div>
+
         {/* Header */}
-        <div className="p-6 sm:p-8 border-b border-white/[0.06] bg-[#090B10] flex items-start justify-between gap-4 shrink-0">
+        <div className="p-5 sm:p-8 border-b border-white/[0.06] bg-[#080B11] flex items-start justify-between gap-4 shrink-0">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-3">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2 sm:mb-3">
               {project.categories.map((c) => (
                 <span key={c} className="tag-pill-accent text-xs">
                   {c}
@@ -74,7 +79,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
             <h2
               id="modal-project-title"
-              className="text-white text-xl sm:text-2xl font-800 tracking-[-0.01em]"
+              className="text-white text-lg sm:text-2xl font-800 tracking-[-0.01em]"
             >
               {project.title}
             </h2>
@@ -83,20 +88,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[#9AA2AD] hover:text-white flex items-center justify-center transition-colors shrink-0"
+            className="w-10 h-10 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[#94A3B8] hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1 text-sm sm:text-base">
+        <div className="p-5 sm:p-8 overflow-y-auto space-y-6 flex-1 text-sm sm:text-base">
           {/* Result Banner if available */}
           {project.result && (
-            <div className="flex items-start gap-3 p-4 rounded-xl border border-[#62B8FF]/20 bg-[#62B8FF]/[0.05]">
-              <CheckCircle2 size={18} className="text-[#62B8FF] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-4 rounded-xl border border-sky-500/25 bg-sky-500/[0.05]">
+              <CheckCircle2 size={18} className="text-[#38BDF8] shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs uppercase tracking-wider text-[#62B8FF] font-700 mb-0.5">
+                <p className="text-xs uppercase tracking-wider text-[#38BDF8] font-700 mb-0.5">
                   Delivered Result
                 </p>
                 <p className="text-white font-600">{project.result}</p>
@@ -107,16 +112,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Solution / Overview */}
           <div>
             <p className="text-eyebrow mb-2">Solution Overview</p>
-            <p className="text-[#F4F5F2] leading-relaxed">{project.solution}</p>
+            <p className="text-[#F8FAFC] leading-relaxed">{project.solution}</p>
           </div>
 
           {/* Challenge */}
           {project.problem && (
-            <div className="p-5 rounded-xl border border-white/[0.06] bg-[#090B10]">
-              <p className="text-[#9AA2AD] font-600 text-xs uppercase tracking-wider mb-2">
+            <div className="p-5 rounded-xl border border-white/[0.07] bg-[#080B11]">
+              <p className="text-[#94A3B8] font-600 text-xs uppercase tracking-wider mb-2">
                 The Engineering Challenge
               </p>
-              <p className="text-[#9AA2AD] leading-relaxed">{project.problem}</p>
+              <p className="text-[#94A3B8] leading-relaxed">{project.problem}</p>
             </div>
           )}
 
@@ -124,7 +129,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.engineeringApproach && (
             <div>
               <p className="text-eyebrow mb-2">Engineering Approach</p>
-              <p className="text-[#9AA2AD] leading-relaxed">{project.engineeringApproach}</p>
+              <p className="text-[#94A3B8] leading-relaxed">{project.engineeringApproach}</p>
             </div>
           )}
 
@@ -135,9 +140,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.technologies.map((tech) => (
                 <div
                   key={tech}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.06] bg-[#090B10] text-xs font-500 text-white"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.07] bg-[#080B11] text-xs font-500 text-white"
                 >
-                  <Cpu size={12} className="text-[#62B8FF]" />
+                  <Cpu size={12} className="text-[#38BDF8]" />
                   <span>{tech}</span>
                 </div>
               ))}
@@ -146,20 +151,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="p-5 sm:p-6 border-t border-white/[0.06] bg-[#090B10] flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
-          <p className="text-xs text-[#59616D] text-center sm:text-left">
+        <div className="p-4 sm:p-6 border-t border-white/[0.06] bg-[#080B11] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 shrink-0">
+          <p className="text-xs text-[#64748B] text-center sm:text-left">
             Client: {project.client} · End-to-end custom engineering
           </p>
-          <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <button
               onClick={onClose}
-              className="btn-secondary w-full sm:w-auto justify-center text-sm py-2.5 px-4"
+              className="btn-secondary w-full sm:w-auto justify-center text-sm py-3 sm:py-2.5 px-4"
             >
               Close
             </button>
             <button
               onClick={handleContactClick}
-              className="btn-primary w-full sm:w-auto justify-center text-sm py-2.5 px-5"
+              className="btn-primary w-full sm:w-auto justify-center text-sm py-3 sm:py-2.5 px-5"
             >
               Have a similar problem?
               <ArrowRight size={14} />

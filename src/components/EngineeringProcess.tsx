@@ -76,16 +76,12 @@ export default function EngineeringProcess() {
     <section
       id="how-we-work"
       aria-labelledby="process-heading"
-      className="section-dark section-spacing relative overflow-hidden scroll-mt-20"
+      className="section-dark section-spacing relative overflow-hidden scroll-mt-20 border-t border-white/[0.06]"
     >
       {/* Background decoration */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 tech-grid-bg opacity-50 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#62B8FF]/[0.03] blur-3xl pointer-events-none"
+        className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-sky-500/[0.02] blur-3xl pointer-events-none"
       />
 
       <div className="container-xl relative z-10">
@@ -114,16 +110,16 @@ export default function EngineeringProcess() {
                   {i < STEPS.length - 1 && (
                     <div
                       aria-hidden="true"
-                      className="absolute left-[19px] top-[42px] bottom-0 w-px bg-gradient-to-b from-[#62B8FF]/30 to-transparent"
+                      className="absolute left-[19px] top-[42px] bottom-0 w-px bg-gradient-to-b from-sky-500/30 to-transparent"
                     />
                   )}
 
                   {/* Step dot */}
                   <div
                     aria-hidden="true"
-                    className="shrink-0 w-10 h-10 rounded-full bg-[#11151C] border border-[#62B8FF]/25 flex items-center justify-center mt-0.5 relative z-10"
+                    className="shrink-0 w-10 h-10 rounded-full bg-[#0E131D] border border-sky-500/30 flex items-center justify-center mt-0.5 relative z-10"
                   >
-                    <div className="w-2 h-2 rounded-full bg-[#62B8FF]" />
+                    <div className="w-2 h-2 rounded-full bg-[#38BDF8]" />
                   </div>
 
                   {/* Content */}
@@ -134,7 +130,7 @@ export default function EngineeringProcess() {
                         {step.title}
                       </h3>
                     </div>
-                    <p className="text-[#9AA2AD] text-sm leading-relaxed">
+                    <p className="text-[#94A3B8] text-sm leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -145,7 +141,7 @@ export default function EngineeringProcess() {
 
           {/* Right: Engineering Formula */}
           <div className="lg:sticky lg:top-32">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#11151C] p-8 lg:p-10">
+            <div className="rounded-2xl border border-white/[0.07] bg-[#0E131D] p-8 lg:p-10">
               <p className="text-eyebrow mb-6">Engineering formula</p>
 
               <div className="space-y-4">
@@ -160,41 +156,41 @@ export default function EngineeringProcess() {
                   if (item === null) {
                     return (
                       <div key={i} className="flex items-center justify-center py-1">
-                        <div className="w-px h-6 bg-[#62B8FF]/30" aria-hidden="true" />
+                        <div className="w-px h-6 bg-sky-500/30" aria-hidden="true" />
                         <span
-                          className="mx-3 text-[#62B8FF] text-2xl font-300"
+                          className="mx-3 text-[#38BDF8] text-2xl font-300"
                           aria-hidden="true"
                         >
                           +
                         </span>
-                        <div className="w-px h-6 bg-[#62B8FF]/30" aria-hidden="true" />
+                        <div className="w-px h-6 bg-sky-500/30" aria-hidden="true" />
                       </div>
                     );
                   }
                   return (
                     <div
                       key={item.label}
-                      className="rounded-xl border border-white/[0.06] bg-[#090B10] p-4"
+                      className="rounded-xl border border-white/[0.07] bg-[#080B11] p-4"
                     >
                       <p className="text-white font-700 text-lg mb-1">{item.label}</p>
-                      <p className="text-[#59616D] text-xs leading-relaxed">{item.sub}</p>
+                      <p className="text-[#64748B] text-xs leading-relaxed">{item.sub}</p>
                     </div>
                   );
                 })}
 
                 {/* Equals */}
                 <div className="flex items-center gap-3 py-1">
-                  <div className="flex-1 h-px bg-[#62B8FF]/20" aria-hidden="true" />
-                  <span className="text-[#62B8FF] text-2xl font-700" aria-label="equals">
+                  <div className="flex-1 h-px bg-sky-500/20" aria-hidden="true" />
+                  <span className="text-[#38BDF8] text-2xl font-700" aria-label="equals">
                     =
                   </span>
-                  <div className="flex-1 h-px bg-[#62B8FF]/20" aria-hidden="true" />
+                  <div className="flex-1 h-px bg-sky-500/20" aria-hidden="true" />
                 </div>
 
                 {/* Result */}
-                <div className="rounded-xl border border-[#62B8FF]/25 bg-[#62B8FF]/[0.06] p-5">
-                  <p className="text-[#62B8FF] font-800 text-xl mb-1">Working Product</p>
-                  <p className="text-[#9AA2AD] text-xs leading-relaxed">
+                <div className="rounded-xl border border-sky-500/25 bg-sky-500/[0.05] p-5">
+                  <p className="text-[#38BDF8] font-800 text-xl mb-1">Working Product</p>
+                  <p className="text-[#94A3B8] text-xs leading-relaxed">
                     A practical, deployed technology system built around the actual
                     long-term objective.
                   </p>
@@ -203,7 +199,7 @@ export default function EngineeringProcess() {
 
               {/* Philosophy note */}
               <div className="mt-8 pt-6 border-t border-white/[0.06]">
-                <p className="text-[#9AA2AD] text-sm leading-relaxed">
+                <p className="text-[#94A3B8] text-sm leading-relaxed">
                   LEAGUE does not simply convert a requirement into code. The
                   engineering process starts before a single line is written.
                 </p>

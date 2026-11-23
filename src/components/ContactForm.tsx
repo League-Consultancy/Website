@@ -95,11 +95,11 @@ export default function ContactForm() {
   if (status === "success") {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="w-16 h-16 rounded-full bg-[#62B8FF]/10 border border-[#62B8FF]/25 flex items-center justify-center mb-6">
-          <CheckCircle size={32} className="text-[#62B8FF]" aria-hidden="true" />
+        <div className="w-16 h-16 rounded-full bg-sky-500/10 border border-sky-500/25 flex items-center justify-center mb-6">
+          <CheckCircle size={32} className="text-[#38BDF8]" aria-hidden="true" />
         </div>
         <h2 className="text-white font-700 text-2xl mb-3">Message received.</h2>
-        <p className="text-[#9AA2AD] text-base max-w-md mb-8 leading-relaxed">
+        <p className="text-[#94A3B8] text-base max-w-md mb-8 leading-relaxed">
           Thank you for reaching out. We will review your project details and
           get back to you shortly.
         </p>
@@ -139,7 +139,7 @@ export default function ContactForm() {
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="name" className="form-label">
-            Name <span aria-hidden="true" className="text-[#62B8FF]">*</span>
+            Name <span aria-hidden="true" className="text-[#38BDF8]">*</span>
           </label>
           <input
             id="name"
@@ -181,7 +181,7 @@ export default function ContactForm() {
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="email" className="form-label">
-            Email <span aria-hidden="true" className="text-[#62B8FF]">*</span>
+            Email <span aria-hidden="true" className="text-[#38BDF8]">*</span>
           </label>
           <input
             id="email"
@@ -223,7 +223,7 @@ export default function ContactForm() {
       <div>
         <label htmlFor="description" className="form-label">
           What are you trying to build?{" "}
-          <span aria-hidden="true" className="text-[#62B8FF]">*</span>
+          <span aria-hidden="true" className="text-[#38BDF8]">*</span>
         </label>
         <textarea
           id="description"
@@ -340,9 +340,9 @@ export default function ContactForm() {
       </div>
 
       {/* NDA note */}
-      <div className="flex items-start gap-3 p-4 rounded-xl border border-[#62B8FF]/15 bg-[#62B8FF]/[0.04]">
-        <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#62B8FF] mt-1.5 shrink-0" />
-        <p className="text-[#9AA2AD] text-sm leading-relaxed">
+      <div className="flex items-start gap-3 p-4 rounded-xl border border-sky-500/15 bg-sky-500/[0.04]">
+        <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] mt-1.5 shrink-0" />
+        <p className="text-[#94A3B8] text-sm leading-relaxed">
           Your information and project details can be discussed under a
           non-disclosure agreement (NDA) before any detailed technical
           discussions begin.
@@ -369,6 +369,24 @@ export default function ContactForm() {
           </>
         )}
       </button>
+
+      {/* Terms & Privacy Note */}
+      <p className="text-[#64748B] text-xs text-center">
+        By submitting this form, you acknowledge our{" "}
+        <a
+          href="/privacy-policy"
+          className="text-[#94A3B8] underline hover:text-[#38BDF8] transition-colors"
+        >
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a
+          href="/terms-of-service"
+          className="text-[#94A3B8] underline hover:text-[#38BDF8] transition-colors"
+        >
+          Terms of Service
+        </a>.
+      </p>
     </form>
   );
 }

@@ -39,14 +39,14 @@ function IndustryCard({ industry, index }: { industry: Industry; index: number }
   return (
     <div
       ref={cardRef}
-      className="card-light p-6 group"
+      className="card-dark p-6 group"
       style={{ opacity: 0, transform: "translateY(24px)" }}
     >
-      <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#E8EBEE] border border-[#090B10]/[0.06] mb-5 group-hover:border-[#62B8FF]/30 group-hover:bg-[#62B8FF]/10 transition-all duration-300">
+      <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#080B11] border border-white/[0.07] mb-5 group-hover:border-sky-500/30 group-hover:bg-sky-500/10 transition-all duration-300">
         {Icon && (
           <Icon
             size={18}
-            className="text-[#59616D] group-hover:text-[#62B8FF] transition-colors duration-300"
+            className="text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors duration-300"
             aria-hidden="true"
           />
         )}
@@ -54,18 +54,18 @@ function IndustryCard({ industry, index }: { industry: Industry; index: number }
 
       <div className="accent-line mb-4" aria-hidden="true" />
 
-      <h3 className="text-[#090B10] font-700 text-base mb-2 tracking-[-0.01em]">
+      <h3 className="text-white font-700 text-base mb-2 tracking-[-0.01em]">
         {industry.name}
       </h3>
 
-      <p className="text-[#59616D] text-sm leading-relaxed mb-4">
+      <p className="text-[#94A3B8] text-sm leading-relaxed mb-4">
         {industry.description}
       </p>
 
-      <ul className="space-y-1" role="list">
+      <ul className="space-y-1.5" role="list">
         {industry.examples.map((ex) => (
-          <li key={ex} className="flex items-center gap-2 text-[#9AA2AD] text-xs">
-            <span aria-hidden="true" className="w-1 h-1 rounded-full bg-[#62B8FF] shrink-0" />
+          <li key={ex} className="flex items-center gap-2 text-[#64748B] text-xs">
+            <span aria-hidden="true" className="w-1 h-1 rounded-full bg-[#38BDF8] shrink-0" />
             {ex}
           </li>
         ))}
@@ -105,7 +105,7 @@ export default function Industries({ industries }: IndustriesProps) {
     <section
       id="industries"
       aria-labelledby="industries-heading"
-      className="section-light section-spacing tech-grid-bg-light scroll-mt-20"
+      className="section-dark section-spacing scroll-mt-20 border-t border-white/[0.06]"
     >
       <div className="container-xl">
         {/* Header */}
@@ -118,12 +118,11 @@ export default function Industries({ industries }: IndustriesProps) {
           <div className="grid lg:grid-cols-2 gap-8 items-end">
             <h2
               id="industries-heading"
-              className="text-display-md"
-              style={{ color: "var(--dark-950)" }}
+              className="text-display-md text-white"
             >
               ENGINEERING ACROSS<br />INDUSTRIES
             </h2>
-            <p className="text-[#59616D] text-base leading-relaxed max-w-md">
+            <p className="text-[#94A3B8] text-base leading-relaxed max-w-md">
               Different industries. Different constraints. One engineering
               approach.
             </p>
@@ -131,7 +130,7 @@ export default function Industries({ industries }: IndustriesProps) {
         </div>
 
         {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
           {industries.map((ind, i) => (
             <IndustryCard key={ind.id} industry={ind} index={i} />
           ))}
@@ -140,15 +139,15 @@ export default function Industries({ industries }: IndustriesProps) {
         {/* Note */}
         <div
           ref={noteRef}
-          className="rounded-2xl border border-[#090B10]/[0.08] bg-white p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4"
+          className="rounded-2xl border border-white/[0.07] bg-[#0E131D] p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4"
           style={{ opacity: 0, transform: "translateY(16px)" }}
         >
           <div
             aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-[#62B8FF] shrink-0 mt-1 sm:mt-0"
+            className="w-2 h-2 rounded-full bg-[#38BDF8] shrink-0 mt-1 sm:mt-0"
           />
-          <p className="text-[#59616D] text-sm leading-relaxed">
-            LEAGUE does not claim to specialise in every industry. The engineering
+          <p className="text-[#94A3B8] text-sm leading-relaxed">
+            LEAGUE Consultancy does not claim to specialise in every industry. The engineering
             capabilities adapt to the problem — not the other way around. If you
             are working on a problem that requires technical engineering, the
             industry is less important than the challenge.

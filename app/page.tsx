@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import CapabilityGrid from "@/components/CapabilityGrid";
 import EngineeringProcess from "@/components/EngineeringProcess";
-import ResultsSection from "@/components/ResultsSection";
 import ProjectGrid from "@/components/ProjectGrid";
 import Industries from "@/components/Industries";
 import WhyLeague from "@/components/WhyLeague";
@@ -20,7 +19,6 @@ export default function HomePage() {
         <Hero />
         <CapabilityGrid capabilities={capabilities} />
         <EngineeringProcess />
-        <ResultsSection />
         <ProjectGrid
           projects={projects}
           limit={6}

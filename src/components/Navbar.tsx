@@ -6,7 +6,7 @@ import Image from "next/image";
 import { X, Menu, ArrowRight } from "lucide-react";
 
 const navLinks = [
-  { label: "Solutions", href: "#solutions", id: "solutions" },
+  { label: "Services", href: "#services", id: "services" },
   { label: "How We Work", href: "#how-we-work", id: "how-we-work" },
   { label: "Projects", href: "#projects", id: "projects" },
   { label: "Industries", href: "#industries", id: "industries" },
@@ -22,7 +22,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sectionIds = ["solutions", "how-we-work", "projects", "industries", "about", "contact"];
+      const sectionIds = ["services", "solutions", "how-we-work", "projects", "industries", "about", "contact"];
       const scrollPos = window.scrollY + 200;
 
       if (window.scrollY < 200) {
@@ -88,7 +88,7 @@ export default function Navbar() {
         className={[
           "fixed top-0 left-0 right-0 z-40 transition-all duration-500",
           scrolled
-            ? "bg-[#090B10]/95 backdrop-blur-xl border-b border-white/[0.06] shadow-2xl"
+            ? "bg-[#080B11]/95 backdrop-blur-xl border-b border-white/[0.07] shadow-2xl"
             : "bg-transparent",
         ].join(" ")}
       >
@@ -115,7 +115,7 @@ export default function Navbar() {
                 />
               </div>
               <span className="text-sm font-700 tracking-[0.1em] uppercase text-white transition-colors duration-300">
-                LEAGUE
+                LEAGUE Consultancy
               </span>
             </Link>
 
@@ -134,8 +134,8 @@ export default function Navbar() {
                       className={[
                         "text-sm font-600 tracking-wide transition-colors duration-200 relative py-1",
                         active
-                          ? "text-[#62B8FF]"
-                          : "text-[#9AA2AD] hover:text-white",
+                          ? "text-[#38BDF8]"
+                          : "text-[#94A3B8] hover:text-white",
                       ].join(" ")}
                       aria-current={active ? "page" : undefined}
                     >
@@ -143,7 +143,7 @@ export default function Navbar() {
                       {active && (
                         <span
                           aria-hidden="true"
-                          className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#62B8FF] rounded-full shadow-[0_0_8px_rgba(98,184,255,0.6)]"
+                          className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#38BDF8] rounded-full shadow-[0_0_8px_rgba(56,189,248,0.5)]"
                         />
                       )}
                     </Link>
@@ -205,12 +205,12 @@ export default function Navbar() {
         {/* Panel */}
         <div
           className={[
-            "absolute top-0 right-0 bottom-0 w-full max-w-sm bg-[#11151C] border-l border-white/[0.06] flex flex-col transition-transform duration-500",
+            "absolute top-0 right-0 bottom-0 w-full max-w-sm bg-[#0E131D] border-l border-white/[0.07] flex flex-col transition-transform duration-500",
             menuOpen ? "translate-x-0" : "translate-x-full",
           ].join(" ")}
         >
           {/* Panel Header */}
-          <div className="flex items-center justify-between px-6 h-[72px] border-b border-white/[0.06]">
+          <div className="flex items-center justify-between px-6 h-[72px] border-b border-white/[0.07]">
             <div className="flex items-center gap-3">
               <Image
                 src="/logo-white.svg"
@@ -220,13 +220,13 @@ export default function Navbar() {
                 className="w-8 h-8 object-contain"
               />
               <span className="text-sm font-700 tracking-[0.1em] uppercase text-white">
-                LEAGUE
+                LEAGUE Consultancy
               </span>
             </div>
             <button
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
-              className="text-[#9AA2AD] hover:text-white transition-colors p-2 -mr-2"
+              className="text-[#94A3B8] hover:text-white transition-colors p-2 -mr-2"
             >
               <X size={20} aria-hidden="true" />
             </button>
@@ -244,11 +244,11 @@ export default function Navbar() {
                       onClick={(e) => handleLinkClick(e, link.href)}
                       className={[
                         "flex items-center justify-between py-4 border-b border-white/[0.04] text-base font-600 transition-colors duration-200",
-                        active ? "text-[#62B8FF]" : "text-[#9AA2AD] hover:text-white",
+                        active ? "text-[#38BDF8]" : "text-[#94A3B8] hover:text-white",
                       ].join(" ")}
                     >
                       {link.label}
-                      <ArrowRight size={16} className={active ? "text-[#62B8FF]" : "opacity-40"} aria-hidden="true" />
+                      <ArrowRight size={16} className={active ? "text-[#38BDF8]" : "opacity-40"} aria-hidden="true" />
                     </Link>
                   </li>
                 );
@@ -267,7 +267,7 @@ export default function Navbar() {
               Start a Conversation
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
-            <p className="text-center text-xs text-[#59616D]">
+            <p className="text-center text-xs text-[#64748B]">
               info@leagueconsultancy.com
             </p>
           </div>

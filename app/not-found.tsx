@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="section-dark min-h-screen flex flex-col justify-center tech-grid-bg">
+      <main id="main-content" className="section-dark min-h-screen flex flex-col justify-center">
         <div className="container-xl text-center py-24">
           <p className="text-eyebrow mb-4">404</p>
           <h1 className="text-display-xl text-white mb-6">PAGE NOT<br />FOUND.</h1>

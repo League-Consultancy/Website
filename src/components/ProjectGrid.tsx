@@ -44,16 +44,16 @@ function ProjectCard({
       style={{ opacity: 0, transform: "translateY(24px)" }}
     >
       {/* Project header banner */}
-      <div className="relative h-44 bg-[#090B10] border-b border-white/[0.04] flex items-center justify-center overflow-hidden">
+      <div className="relative h-44 bg-[#080B11] border-b border-white/[0.05] flex items-center justify-center overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 tech-grid-bg opacity-60"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.07)_0%,transparent_70%)]"
         />
         <div
           aria-hidden="true"
-          className="w-14 h-14 rounded-2xl border border-[#62B8FF]/20 bg-[#62B8FF]/[0.05] flex items-center justify-center relative z-10"
+          className="w-14 h-14 rounded-2xl border border-[#38BDF8]/20 bg-[#38BDF8]/[0.05] flex items-center justify-center relative z-10"
         >
-          <div className="w-3.5 h-3.5 rounded-full bg-[#62B8FF]/40" />
+          <div className="w-3.5 h-3.5 rounded-full bg-[#38BDF8]/40" />
         </div>
         {project.status && (
           <div className="absolute top-3 right-3 status-badge status-badge-dev">
@@ -74,18 +74,18 @@ function ProjectCard({
           <span className="tag-pill">{project.industry}</span>
         </div>
 
-        <h3 className="text-white font-700 text-base leading-snug mb-3 tracking-[-0.01em] group-hover:text-[#62B8FF] transition-colors duration-300">
+        <h3 className="text-white font-700 text-base leading-snug mb-3 tracking-[-0.01em] group-hover:text-[#38BDF8] transition-colors duration-300">
           {project.title}
         </h3>
 
         {project.problem && (
-          <p className="text-[#9AA2AD] text-sm leading-relaxed mb-3 line-clamp-2">
+          <p className="text-[#94A3B8] text-sm leading-relaxed mb-3 line-clamp-2">
             {project.problem}
           </p>
         )}
 
         {project.result && (
-          <p className="text-[#62B8FF] text-sm font-600 mb-4 leading-snug">
+          <p className="text-[#38BDF8] text-sm font-600 mb-4 leading-snug">
             ↗ {project.result}
           </p>
         )}
@@ -111,7 +111,7 @@ function ProjectCard({
               e.stopPropagation();
               onSelect(project);
             }}
-            className="flex items-center gap-2 text-[0.8125rem] text-[#9AA2AD] group-hover:text-[#62B8FF] transition-colors duration-200"
+            className="flex items-center gap-2 text-[0.8125rem] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors duration-200"
           >
             View details
             <ArrowRight
@@ -175,7 +175,7 @@ export default function ProjectGrid({
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="section-dark section-spacing scroll-mt-20"
+      className="section-dark section-spacing scroll-mt-20 border-t border-white/[0.06]"
     >
       <div className="container-xl">
         {/* Header */}
@@ -196,7 +196,7 @@ export default function ProjectGrid({
         {/* Filters */}
         {showFilters && (
           <div
-            className="flex flex-wrap gap-2 mb-10"
+            className="flex overflow-x-auto no-scrollbar gap-2 pb-2 mb-8 sm:mb-10 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible"
             role="group"
             aria-label="Filter projects by category"
           >
@@ -209,10 +209,10 @@ export default function ProjectGrid({
                 }}
                 aria-pressed={activeCategory === cat}
                 className={[
-                  "px-4 py-2 rounded-lg text-sm font-600 transition-all duration-200 cursor-pointer",
+                  "px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-600 transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0",
                   activeCategory === cat
-                    ? "bg-[#62B8FF] text-[#090B10]"
-                    : "bg-[#11151C] text-[#9AA2AD] border border-white/[0.06] hover:border-[#62B8FF]/30 hover:text-white",
+                    ? "bg-[#38BDF8] text-[#080B11] shadow-[0_0_14px_rgba(56,189,248,0.3)]"
+                    : "bg-[#0E131D] text-[#94A3B8] border border-white/[0.07] hover:border-sky-500/30 hover:text-white",
                 ].join(" ")}
               >
                 {cat}
@@ -234,7 +234,7 @@ export default function ProjectGrid({
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 text-[#9AA2AD]">
+          <div className="text-center py-20 text-[#94A3B8]">
             <p className="text-lg font-500">No projects in this category yet.</p>
           </div>
         )}

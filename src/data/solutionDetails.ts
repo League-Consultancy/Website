@@ -253,4 +253,36 @@ export const SOLUTION_DETAILS: Record<string, SolutionDetail> = {
       "Digital twin platforms",
     ],
   },
+  "3d-printing": {
+    whatIsIt:
+      "Industrial 3D printing and additive manufacturing services engineered for rapid prototyping, functional verification, and low-volume custom component production.",
+    whatItSolves: [
+      "Slow tooling and machining lead times for mechanical prototypes",
+      "High cost of one-off custom parts, brackets, and enclosures",
+      "Need to validate form, ergonomics, and mechanical fit before tooling",
+      "Complex internal geometries unmachinable through traditional CNC",
+      "On-demand replacement parts, custom assembly jigs, and fixtures",
+    ],
+    whatWeCanBuild: [
+      "Functional mechanical prototypes and custom product enclosures",
+      "Custom assembly jigs, robotic tooling, and test fixtures",
+      "End-use functional parts in engineering-grade polymers and resins",
+      "Multi-material assemblies and ergonomic product mockups",
+      "Iterative physical prototypes for robotics, IoT, and hardware systems",
+    ],
+    typicalApplications: [
+      "Custom sensor and IoT hardware enclosures",
+      "Robotic end-effectors, grippers, and mounting brackets",
+      "Industrial machine replacement components and tooling",
+      "Medical, automotive, and consumer device prototypes",
+      "Pre-production validation and assembly verification",
+    ],
+    technicalCapabilities: [
+      "FDM / SLA / SLS printing technologies",
+      "Engineering materials (ABS, PETG, TPU, Carbon Fiber, Tough Resins)",
+      "Design for Additive Manufacturing (DfAM)",
+      "Post-processing, surface finishing, and threaded brass inserts",
+      "Dimensional tolerance verification and mechanical load testing",
+    ],
+  },
 };
