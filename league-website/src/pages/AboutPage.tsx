@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ScrollExpand from '../components/ScrollExpand/ScrollExpand';
 import { useMouseGrid } from '../hooks/useMouseGrid';
 import { ABOUT_CONTENT, ABOUT_PILLARS, ABOUT_STATS } from '../data/about';
 import '../styles/pages/AboutPage.css';
@@ -49,15 +50,17 @@ export default function AboutPage() {
         </div>
 
         {/* Bottom CTA Strip */}
-        <div className="about-cta-strip">
-          <div>
-            <p className="about-cta-title">{ABOUT_CONTENT.ctaStripTitle}</p>
-            <p className="about-cta-subtitle">{ABOUT_CONTENT.ctaStripSubtitle}</p>
+        <ScrollExpand>
+          <div className="about-cta-strip">
+            <div>
+              <p className="about-cta-title">{ABOUT_CONTENT.ctaStripTitle}</p>
+              <p className="about-cta-subtitle">{ABOUT_CONTENT.ctaStripSubtitle}</p>
+            </div>
+            <Link to="/contact" className="about-cta-button">
+              {ABOUT_CONTENT.ctaLabel} →
+            </Link>
           </div>
-          <Link to="/contact" className="about-cta-button">
-            {ABOUT_CONTENT.ctaLabel} →
-          </Link>
-        </div>
+        </ScrollExpand>
       </div>
     </section>
   );

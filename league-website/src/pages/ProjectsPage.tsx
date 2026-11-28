@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ProjectModal from '../components/ProjectModal/ProjectModal';
+import ScrollExpand from '../components/ScrollExpand/ScrollExpand';
 import { useMouseGrid } from '../hooks/useMouseGrid';
 import {
   PROJECTS,
@@ -161,18 +162,23 @@ export default function ProjectsPage() {
         </header>
 
         <div className="projects-sections">
-          {PROJECT_SECTIONS.map((section) => {
+          {PROJECT_SECTIONS.map((section, index) => {
             const sectionProjects = PROJECTS.filter(
               (project) => project.sectionId === section.id,
             );
-
-            return (
+            const row = (
               <ProjectSectionRow
                 key={section.id}
                 section={section}
                 projects={sectionProjects}
                 onSelectProject={setSelectedProject}
               />
+            );
+
+            return index === PROJECT_SECTIONS.length - 1 ? (
+              <ScrollExpand key={section.id}>{row}</ScrollExpand>
+            ) : (
+              row
             );
           })}
         </div>

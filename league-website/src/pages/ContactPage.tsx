@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import ScrollExpand from '../components/ScrollExpand/ScrollExpand';
 import { CONTACT_INFO } from '../data/contact';
 import { CAPABILITIES } from '../data/solutions';
 import '../styles/pages/ContactPage.css';
@@ -143,16 +144,18 @@ export default function ContactPage() {
         </div>
 
         {/* Full-Width Map Integration */}
-        <div className="contact-map-wrapper">
-          <iframe
-            title="LEAGUE Consultancy Location — Ahmedabad, Gujarat"
-            src={CONTACT_INFO.mapEmbedUrl}
-            className="contact-map-iframe"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
+        <ScrollExpand>
+          <div className="contact-map-wrapper">
+            <iframe
+              title="LEAGUE Consultancy Location — Ahmedabad, Gujarat"
+              src={CONTACT_INFO.mapEmbedUrl}
+              className="contact-map-iframe"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </ScrollExpand>
       </div>
     </section>
   );

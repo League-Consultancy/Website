@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import ScrollExpand from '../components/ScrollExpand/ScrollExpand';
 import { useMouseGrid } from '../hooks/useMouseGrid';
 import {
   ENGINEERING_FORMULA,
@@ -77,10 +78,12 @@ export default function HowWeWorkPage() {
               </div>
 
               {/* Row 4: Right-aligned end step (07), curved bend down on right */}
-              <div className="road-row road-row--end">
-                <div className="road-bend road-bend--right" aria-hidden="true" />
-                <RoadStepCard step={step7} rightOnly />
-              </div>
+              <ScrollExpand>
+                <div className="road-row road-row--end">
+                  <div className="road-bend road-bend--right" aria-hidden="true" />
+                  <RoadStepCard step={step7} rightOnly />
+                </div>
+              </ScrollExpand>
             </div>
           </div>
 

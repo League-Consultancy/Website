@@ -4,7 +4,8 @@ import { CAPABILITIES, SOLUTION_DETAILS, SOLUTIONS_INTRO } from '../data/solutio
 import '../styles/pages/SolutionsPage.css';
 
 const SERVICE_IMAGES: Record<string, string> = {
-  ai: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+  'ai-automation':
+    'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
   software:
     'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
   mechanical:

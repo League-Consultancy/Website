@@ -1,3 +1,4 @@
+import ScrollExpand from '../components/ScrollExpand/ScrollExpand';
 import { INDUSTRIES, INDUSTRIES_CONTENT, type Industry } from '../data/industries';
 import { useMouseGrid } from '../hooks/useMouseGrid';
 import '../styles/pages/IndustriesPage.css';
@@ -106,12 +107,14 @@ export default function IndustriesPage() {
           ))}
         </div>
 
-        <div className="industries-note">
-          <span className="industries-note-dot" aria-hidden="true" />
-          <p className="industries-note-text">
-            {INDUSTRIES_CONTENT.bottomNote}
-          </p>
-        </div>
+        <ScrollExpand>
+          <div className="industries-note">
+            <span className="industries-note-dot" aria-hidden="true" />
+            <p className="industries-note-text">
+              {INDUSTRIES_CONTENT.bottomNote}
+            </p>
+          </div>
+        </ScrollExpand>
       </div>
     </section>
   );

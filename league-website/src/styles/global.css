@@ -93,3 +93,27 @@ button {
   );
   transition: opacity 0.25s ease;
 }
+
+.scroll-expand {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(28px) scaleX(0.92);
+  transform-origin: center bottom;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-expand--visible {
+  opacity: 1;
+  transform: translateY(0) scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-expand {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

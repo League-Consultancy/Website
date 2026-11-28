@@ -1,3 +1,4 @@
+import ScrollExpand from '../components/ScrollExpand/ScrollExpand';
 import '../styles/pages/PrivacyPolicyPage.css';
 
 const PRIVACY_SECTIONS = [
@@ -63,41 +64,49 @@ export default function PrivacyPolicyPage() {
         </header>
 
         <div className="privacy-sections">
-          {PRIVACY_SECTIONS.map((section) => (
-            <article key={section.title} className="privacy-section-card">
-              <h2 className="privacy-section-title">{section.title}</h2>
-              {section.paragraphs.map((paragraph) => {
-                if (section.emailLink && paragraph.includes(section.emailLink)) {
-                  const [before, after] = paragraph.split(section.emailLink);
+          {PRIVACY_SECTIONS.map((section, index) => {
+            const card = (
+              <article key={section.title} className="privacy-section-card">
+                <h2 className="privacy-section-title">{section.title}</h2>
+                {section.paragraphs.map((paragraph) => {
+                  if (section.emailLink && paragraph.includes(section.emailLink)) {
+                    const [before, after] = paragraph.split(section.emailLink);
+                    return (
+                      <p key={paragraph} className="privacy-section-text">
+                        {before}
+                        <a
+                          href={`mailto:${section.emailLink}`}
+                          className="privacy-email-link"
+                        >
+                          {section.emailLink}
+                        </a>
+                        {after}
+                      </p>
+                    );
+                  }
+
                   return (
                     <p key={paragraph} className="privacy-section-text">
-                      {before}
-                      <a
-                        href={`mailto:${section.emailLink}`}
-                        className="privacy-email-link"
-                      >
-                        {section.emailLink}
-                      </a>
-                      {after}
+                      {paragraph}
                     </p>
                   );
-                }
+                })}
+                {section.bullets && (
+                  <ul className="privacy-section-list">
+                    {section.bullets.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            );
 
-                return (
-                  <p key={paragraph} className="privacy-section-text">
-                    {paragraph}
-                  </p>
-                );
-              })}
-              {section.bullets && (
-                <ul className="privacy-section-list">
-                  {section.bullets.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
+            return index === PRIVACY_SECTIONS.length - 1 ? (
+              <ScrollExpand key={section.title}>{card}</ScrollExpand>
+            ) : (
+              card
+            );
+          })}
         </div>
       </div>
     </section>
