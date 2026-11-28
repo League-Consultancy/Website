@@ -1,0 +1,342 @@
+.how-page {
+  width: 100%;
+  padding: 64px 36px 88px;
+}
+
+.how-page.interactive-grid-bg::before {
+  background-image:
+    linear-gradient(rgba(33, 42, 62, 0.38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 42, 62, 0.38) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(
+    300px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    300px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+}
+
+.how-container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.how-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 380px;
+  gap: 56px;
+  align-items: stretch;
+  position: relative;
+}
+
+.how-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.how-heading {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin-bottom: 44px;
+}
+
+.how-road-col {
+  min-width: 0;
+}
+
+/* Serpentine Winding Road (padded on right/left for curved U-turn bends) */
+.how-road {
+  display: flex;
+  flex-direction: column;
+  padding: 0 40px;
+}
+
+.road-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+  padding-bottom: 36px;
+}
+
+.road-row--end {
+  padding-bottom: 36px;
+}
+
+/* Horizontal road line connecting the two dots at the bottom of the row */
+.road-row--connected::before {
+  content: '';
+  position: absolute;
+  bottom: 53px;
+  left: calc(25% - 8px);
+  right: calc(25% - 8px);
+  height: 2px;
+  background-color: var(--color-border);
+  z-index: 0;
+}
+
+/* Curved U-turn bends connecting previous row's dot line to current row's dot line */
+.road-bend {
+  position: absolute;
+  top: -55px;
+  bottom: 53px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.road-bend--right {
+  left: calc(75% + 8px);
+  right: -36px;
+  border-top: 2px solid var(--color-border);
+  border-right: 2px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
+  border-radius: 0 48px 48px 0;
+}
+
+.road-bend--left {
+  left: -36px;
+  right: calc(75% + 8px);
+  border-top: 2px solid var(--color-border);
+  border-left: 2px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
+  border-radius: 48px 0 0 48px;
+}
+
+.road-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.road-step--right-only {
+  grid-column: 2;
+}
+
+/* Card sits just above the dot; flex: 1 aligns all dots in a row */
+.road-card {
+  width: 100%;
+  flex: 1;
+  background-color: var(--color-nav-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.road-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border);
+  box-shadow: 0 12px 28px rgba(33, 42, 62, 0.06);
+}
+
+.road-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.road-step-number {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-border);
+}
+
+.road-step-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.road-step-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Vertical connector line joining card bottom to its road node dot */
+.road-connector {
+  width: 2px;
+  height: 20px;
+  background-color: var(--color-border);
+  position: relative;
+  z-index: 1;
+}
+
+/* Dot placed right below the connector */
+.road-node {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(33, 42, 62, 0.1);
+}
+
+.road-node-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+/* Right-Hand Fixed/Sticky Column: Our Engineering Formula */
+.how-formula-col {
+  position: sticky;
+  top: 96px;
+  align-self: flex-start;
+}
+
+.how-formula-card {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 20px 46px rgba(33, 42, 62, 0.15);
+}
+
+.how-formula-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-border);
+  margin-bottom: 20px;
+}
+
+.how-formula-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.how-formula-box {
+  background-color: var(--color-accent-hover);
+  border: 1px solid rgba(155, 164, 181, 0.22);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.how-formula-box-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+
+.how-formula-box-sub {
+  font-size: 0.78rem;
+  color: var(--color-bg);
+  opacity: 0.8;
+  line-height: 1.45;
+}
+
+.how-formula-operator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 0;
+  color: var(--color-border);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.how-formula-operator-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(155, 164, 181, 0.25);
+}
+
+.how-formula-result {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.how-formula-result-label {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+
+.how-formula-result-sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.how-formula-note {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(155, 164, 181, 0.22);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-bg);
+  opacity: 0.88;
+}
+
+@media (max-width: 1120px) {
+  .how-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .how-formula-col {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .how-page {
+    padding: 40px 20px 64px;
+  }
+
+  .how-road {
+    padding: 0;
+  }
+
+  .road-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+
+  .road-row--connected::before,
+  .road-bend {
+    display: none;
+  }
+
+  .road-step--right-only {
+    grid-column: 1;
+  }
+
+  .road-step {
+    align-items: flex-start;
+  }
+}

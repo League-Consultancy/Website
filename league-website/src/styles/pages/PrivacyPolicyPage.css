@@ -1,0 +1,110 @@
+.privacy-page {
+  width: 100%;
+  background-color: var(--color-bg);
+  padding: 64px 36px 88px;
+}
+
+.privacy-container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.privacy-header {
+  margin-bottom: 40px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.privacy-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+.privacy-heading {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.privacy-updated {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-border);
+  margin-bottom: 18px;
+}
+
+.privacy-intro {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.privacy-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.privacy-section-card {
+  background-color: var(--color-nav-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: 16px;
+  padding: 26px 28px;
+}
+
+.privacy-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+
+.privacy-section-text {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.privacy-section-text + .privacy-section-text {
+  margin-top: 12px;
+}
+
+.privacy-section-list {
+  margin-top: 12px;
+  padding-left: 20px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.privacy-email-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-email-link:hover {
+  color: var(--color-accent-hover);
+}
+
+@media (max-width: 720px) {
+  .privacy-page {
+    padding: 40px 20px 64px;
+  }
+
+  .privacy-section-card {
+    padding: 22px 20px;
+  }
+}

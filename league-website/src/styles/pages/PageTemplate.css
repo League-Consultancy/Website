@@ -1,0 +1,26 @@
+.page-template {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.page-template-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 40px 32px;
+}
+
+.page-template-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--color-text);
+}
+
+.page-template-status {
+  font-size: 1.05rem;
+  color: var(--color-text);
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}

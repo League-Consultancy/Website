@@ -1,0 +1,95 @@
+:root {
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-nav-bg: #F1F6F9;
+  --color-border: #9BA4B5;
+  --color-border-light: rgba(155, 164, 181, 0.35);
+  --color-text: #212A3E;
+  --color-text-muted: #394867;
+  --color-accent: #212A3E;
+  --color-accent-hover: #394867;
+  --color-on-accent: #F1F6F9;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nav-height: 72px;
+  --container-max: 1560px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.main-content {
+  flex: 1;
+  padding-top: var(--nav-height);
+}
+
+.interactive-grid-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(33, 42, 62, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 42, 62, 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.interactive-grid-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(33, 42, 62, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 42, 62, 0.2) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(
+    240px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    240px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+  transition: opacity 0.25s ease;
+}
